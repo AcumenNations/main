@@ -1,0 +1,327 @@
+Thesis:
+A pretrained LLM, with no weight updates, can gain a new algorithmic reasoning capability at inference time by using a programmatically supplied, role-tagged working-memory scaffold (“scratchpad”) and a decoding policy that restricts tokens to read/write operations on M named slots. Under an equal token and compute budget, this intervention yields ≥+10.0 absolute accuracy over the strongest baseline prompting (Chain-of-Thought + self-consistency + majority voting) on preregistered out-of-distribution compositional tasks; the gain vanishes when the scaffold is ablated or randomly permuted.
+
+Decisive Predictions
+Effect size: On each preregistered task family (ListOps-OOD, compositional DROP subsets, GSM8K-hard compositional splits), the scaffolded policy improves accuracy by ≥+10.0 points over the best baseline at the same token and wall-clock budget (two-sided test, α=0.01 with Bonferroni correction across tasks).
+
+Ablation null: Randomly shuffling slot role tags, or removing the read/write constraint (free-text CoT inside the same budget), reduces the effect to ≤+2.0 points (n.s. at α=0.05).
+
+Mechanistic signature: Probes show distinct attention patterns aligning query heads to specific slot tags during successful steps; this alignment disappears in failed or ablated runs (predefined probes; permutation test, p<0.01).
+
+Discriminators (vs. nearest alternatives)
+Against larger-CoT / more samples: If baselines get extra tokens/samples to match our total token count, our method must still lead by ≥+5.0 points; otherwise, result is attributed to budget, not mechanism.
+
+Against tree/graph search (ToT/GOT): With identical expansion limits, scaffolded runs must show lower branch factor and higher step-consistency (predefined metrics) for the same score.
+
+Against external tools: With code/execution tools disabled for both, gains must persist; if they disappear only when tools are off, the claim narrows to “tools, not memory.”
+
+Success / Refutation Criteria
+Accept (provisionally): All three predictions met on two base models (e.g., a 7B and a 70B), both closed- and open-weights, with preregistered seeds and containers.
+
+Withhold: Mixed results or effects <+10.0 on any family.
+
+Refute: No significant lift over budget-matched baselines or ablation null holds (≤+2.0) across tasks.
+
+----OS----
+
+Breakthrough Physics OS — v1 (Prove-or-Disprove Edition)
+0) Claim Contract (one-page)
+Thesis (1 sentence): the precise claim that departs from established physics.
+Novelty: what’s new vs. current theory (explicitly name which law/limit you change).
+Falsifiability: the cleanest observation that would refute the claim.
+Decisive Predictions (top 3): observable, order-of-magnitude size, required sensitivity.
+Discriminators: how your predictions differ from the closest mainstream model.
+Scope: regimes where the claim applies; regimes it explicitly does not.
+Resources: data/experiment needed, compute, timeline, cost class.
+Success Criteria (pre-declared): statistical threshold(s), replication requirement.
+Risk Register (top 5): biggest ways you could fool yourself, and how you’ll guardrail them.
+
+1) Formal Core (Mathematical Backbone)
+Assumptions/Postulates: minimal set; justify each.
+Symmetries & Invariances: spacetime, internal, gauge; what’s broken/kept.
+Objects & Units: fields, operators, constants; dimensional analysis; natural units used.
+Core Equations: Lagrangian/Hamiltonian (or axioms → theorems); variational principle; EoMs.
+Limits & Recoveries: show reduction to known theory in limiting cases (ε→0, c→∞, ħ→0…).
+Conservation Laws: Noether charges, continuity equations.
+Well-posedness: existence/uniqueness, stability, renormalizability (if relevant).
+Computability: closed form vs. perturbation scheme; expansion parameters and domains.
+
+2) Prediction Surface (From Math to Measurements)
+Observable Map: derive measurable quantities with units and scaling laws.
+Parameter Space: free parameters, priors/ranges, naturalness notes.
+Signals vs. Backgrounds: dominant backgrounds; separability strategy.
+Order-of-Magnitude Estimates: back-of-envelope for each key signal.
+Null Tests: predictions that must be exactly zero (or symmetry-protected).
+Discriminant Table: your model vs. baseline model(s) across the top 5 observables.
+
+3) Evidence & Constraint Audit (State of Play)
+(to be filled with citations)
+Existing Bounds: strongest published limits per observable; combine where appropriate.
+Consistency Checks: cosmology, precision tests, lab constraints, astrophysical bounds.
+Tension Map: where current data hints in your favor (or against).
+Gap Analysis: which regime remains unprobed and is most decisive for your claim.
+
+4) Critical Tests Plan (Experiment/Observation/Simulation)
+Test A (primary): apparatus/observable, expected effect size, SNR at required integration time.
+Calibration & Standards: traceable references; cross-calibrations; environmental monitors.
+Controls: sham injections, off-target settings, orthogonal measurements.
+Blinding Plan: what’s hidden, who holds keys, unblinding conditions.
+Redundancy: independent method(s) that test the same prediction differently.
+Safety & Ethics: radiation/cryogenics/laser/astro policies as applicable.
+
+5) Analysis Pipeline (Pre-registered)
+Data Path: raw → cleaned → features → fit → inference (diagram + text).
+Modeling: likelihood(s), simulators, surrogate models; emulator validation.
+Test Statistics: frequentist (p, CLs) and/or Bayesian (posteriors, Bayes factors).
+Multiple Testing Control: look-elsewhere, trials factor, sequential looks.
+Stopping Rules: fixed-N, alpha-spending, or Bayesian stopping — declared in advance.
+Code & Environments: languages, dependency lockfiles, container recipe; random seeds.
+Reproducibility Hooks: notebooks, command logs, checksums of inputs/outputs.
+
+6) Uncertainty & Systematics
+Error Budget: statistical vs. each systematic with target allocation.
+Propagation: analytic/Jacobian, Monte Carlo, or bootstrap; include nuisance priors.
+Stress Tests: adversarial perturbations, ablations, simulated faults.
+Cross-Checks: orthogonal cuts/feature sets that should agree within tolerance.
+
+7) Decision Rule & Claims Policy
+Primary Decision: criteria to accept, withhold, or refute the thesis (e.g., ≥5σ local & ≥3σ global; or BF ≥ 150).
+Replication Bar: independent group/instrument; pre-specified minimum agreement.
+Kill Switch: thresholds that automatically withdraw the claim.
+Alternative Explanations Table: ranked mundane causes + tests to eliminate each.
+
+8) Openness, Replication & Archiving
+Data Release: raw (if legal/safe), processed, metadata, README.
+Software Release: repo link, license, tags; container image hash.
+Replication Kit: BOM for hardware, calibration scripts, alignment procedures.
+Provenance Log: versioned configs, run sheets, lab notebook export.
+
+9) Engines (Always-On Rigor)
+Falsification Engine: every section must state “What result would prove this wrong?”
+Prediction Engine: no claim without at least one prioritized, testable prediction.
+Consistency Engine: new result must reduce to old theory in proper limits.
+Uncertainty Engine: no headline number without a defensible error path.
+Replication Engine: design for independent reproduction from day one.
+
+10) Experiment/Derivation Block (Reusable Template)
+Block ID / Context / Regime
+Goal (external): what you’re measuring/proving.
+Internal Aim: what belief you’re testing about the theory.
+Inputs: parameters, initial/boundary conditions, datasets, constants.
+Opposition/Resistance: dominant backgrounds, instrument limits, numerical stiffness.
+Complications (≥2): e.g., thermal drift; selection bias.
+Turn (New Info): result that flips expectation; update plan.
+Value Shift: e.g., “plausible → constrained” or “hypothesis → provisional support.”
+Foreshadow Tags: assumptions you just spent; what this enables later.
+Exit Hook: exact next decision/test triggered by this block.
+Diagnostics Trio: one sanity plot, one null check, one residuals test.
+Subtext Note: where bias could creep in; mitigation.
+
+11) Collaboration & Review Protocol
+Roles & Separation of Powers: builders vs. analysts; internal red-teamers.
+Authorship & Conflicts: disclosure; credit plan.
+Internal Review Gates: math vetting, analysis dry run, unblinding council.
+External Preprint Plan: arXiv category, code/data DOI, community feedback windows.
+
+12) Paper & Communication Skeleton
+Abstract (150 words): claim + method + decisive evidence + decision rule.
+Intro: context, problem, prior work, contributions.
+Theory: formal core → predictions.
+Methods: apparatus, data, analysis plan.
+Results: blinded → unblinded, primaries → secondaries, robustness.
+Discussion: alternatives addressed, limitations, future decisive tests.
+Conclusion: decision per pre-declared rule.
+Supplement: derivations, datasets, scripts, calibration details.
+
+13) Assumption → Implication Ledger (Foreshadow/Payoff)
+Assumption	First Use (sec/blk)	Reminder	Test/Payoff	Inversion?
+Every assumption must “pay” (be tested or justified) by 90% of the project.				
+
+14) Rigor Scorecard (100 = pass)
+A. Core Thesis (25)
+
+Clear falsifiable claim (5)
+
+Novelty vs. prior art explicit (5)
+
+Clean discriminators listed (5)
+
+Limits recover known physics (5)
+
+Well-posed math (5)
+
+B. Predictions & Tests (25)
+
+Testable predictions with OOMs (5)
+
+Primary decisive test defined (5)
+
+Null tests present (5)
+
+Background model adequate (5)
+
+Sensitivity/power analysis done (5)
+
+C. Analysis Integrity (20)
+
+Pre-registration & stopping rule (5)
+
+Blinding/control design (5)
+
+Uncertainty propagation sound (5)
+
+Multiple-testing/LEE controlled (5)
+
+D. Replication & Openness (15)
+
+Code/data/container released (5)
+
+Replication kit complete (5)
+
+Provenance/audit trail intact (5)
+
+E. Communication & Review (15)
+
+Paper skeleton complete (5)
+
+Alternative explanations table (5)
+
+Internal red-team outcomes logged (5)
+
+Auto-report: list sub-85 cells + micro-fixes (e.g., “Add null-test using off-resonance run; update error budget for thermal drift by +0.2%.”)
+
+15) Output Pipeline (Do-this List)
+Claim Contract → sign-off.
+
+Formal Core & Prediction Surface complete with limits.
+
+Pre-register analysis & decision rule.
+
+Critical Test(s) executed under blinding.
+
+Unblind → apply decision rule → write paper.
+
+Release code/data/containers + replication kit.
+
+Red-team post-release; address alt explanations; v2 tests.
+
+Compose lay summary + title set + back-cover abstract.
+
+16) Domain Plug-Ins (slot exigencies)
+HEP: luminosity, trigger paths, detector systematics, global/ local significance; MC truth.
+Cosmology: priors from Planck/BAO/SNe; foregrounds; survey window functions.
+AMO/Quantum: decoherence channels, trap/cavity parameters, tomography, loopholes.
+Condensed Matter: materials growth, disorder models, transport geometries, finite-size scaling.
+Gravitation: ephemerides, frame-dragging/systematic tides, pulsar timing residuals.
+Quantum Foundations: loophole closure checklists, device-independent bounds, contextuality tests.
+
+17) Fix-Kits (fast repairs)
+Confirmation Bias: add prereg nulls; invert analysis choices with adversarial reviewer.
+Overfitting: holdout sets; nested CV; simpler baseline.
+Unit/Dimensional Slips: enforce unit tests; carry units with a library.
+Numerical Instability: condition numbers; high-precision reruns; alternative integrators.
+P-hacking/LEE: freeze ROIs; correct via trials factors; simulate under null.
+Ambiguous Signal: swap to orthogonal observable; independent instrument replication.
+
+18) Minimal JSON Schema (drop-in for tooling)
+json
+Copy
+Edit
+{
+  "contract": {
+    "thesis": "",
+    "novelty": "",
+    "falsifiability": "",
+    "decisive_predictions": [
+      {"observable":"","oom_effect":"","required_sensitivity":""}
+    ],
+    "discriminators": [""],
+    "scope_in":"", "scope_out":"",
+    "resources": {"data":"","experiment":"","compute":""},
+    "success_criteria": {"frequentist":"","bayesian":"","replication":""},
+    "risks": [""]
+  },
+  "formal_core": {
+    "assumptions": [""],
+    "symmetries": {"kept":[""],"broken":[""]},
+    "objects_units": {"fields":[""],"constants":[""],"units":"natural|SI"},
+    "equations": {"lagrangian":"","eoms":[""]},
+    "limits": [{"limit":"","recovery":""}],
+    "conservation_laws": [""],
+    "well_posedness": {"stability":"","renormalizability":""},
+    "computability": {"method":"", "expansion_params":[""], "domain":""}
+  },
+  "predictions": {
+    "observables": [
+      {"name":"","derivation_ref":"","scaling":"","backgrounds":[""],"null_test":true}
+    ],
+    "parameters": [{"name":"","prior":"","range":""}],
+    "discriminant_table": [{"observable":"","model_a":"","baseline":""}]
+  },
+  "constraints": [
+    {"observable":"","best_bound_ref":"","value":"","notes":""}
+  ],
+  "tests": [
+    {
+      "id":"A","type":"experiment|observation|simulation",
+      "apparatus":"","expected_signal":"","snr_at_time":"",
+      "calibration":[""],"controls":[""],"blinding":"", "redundancy":[""]
+    }
+  ],
+  "analysis": {
+    "pipeline":"raw->clean->features->fit->inference",
+    "likelihood":"","priors":{"":""},
+    "statistics":{"frequentist":"","bayesian":""},
+    "multitest_control":"","stopping_rule":"",
+    "code_env":{"repo":"","container_hash":"","seeds":[0]},
+    "repro_hooks":{"notebooks":[""],"checksums":[""]}
+  },
+  "uncertainty": {
+    "error_budget":[{"source":"","alloc_percent":0}],
+    "propagation":"analytic|mc|bootstrap",
+    "stress_tests":[""],"cross_checks":[""]
+  },
+  "decision_rule": {
+    "accept":"","withhold":"","refute":"",
+    "replication_bar":"","kill_switch":"","alt_explanations":[{"cause":"","test":""}]
+  },
+  "replication": {
+    "data_release":{"raw":false,"processed":true,"doi":""},
+    "software_release":{"license":"","tag":""},
+    "kit":{"bom":[""],"procedures":[""]},
+    "provenance":{"run_logs":"","config_hash":""}
+  },
+  "blocks": [
+    {
+      "id":"B1","context":"","regime":"",
+      "goal":"","internal_aim":"",
+      "inputs":{"params":{"":0},"datasets":[""]},
+      "opposition":[""], "complications":["",""],
+      "turn":"","value_shift":"","foreshadow":[""],
+      "exit_hook":"","diagnostics":["sanity","null","residuals"],"subtext":""
+    }
+  ],
+  "scorecard": {"A":0,"B":0,"C":0,"D":0,"E":0,"notes":""},
+  "revision_instructions": []
+}
+19) Runbook (Pasteable Prompts/Checks)
+Phase 1 — Contract & Core
+“Fill sections 0–1 completely. For each assumption, force 3 plausible alternatives and justify rejection. If novelty/falsifiability are weak, generate 3 stronger versions and choose the most decisive.”
+
+Phase 2 — Predictions & Constraints
+“Derive top-5 observables with OOM estimates; build the discriminant table vs. baseline. Compile existing bounds; highlight the cleanest unprobed regime.”
+
+Phase 3 — Tests & Analysis Plan (Pre-register)
+“Specify Test A with calibration, controls, and blinding. Draft likelihood, priors, and stopping rule. Produce a power/sensitivity curve. Lock a container spec.”
+
+Phase 4 — Execute Blocks
+“For Block N, use the Experiment/Derivation Block. Enforce diagnostics trio. End each block with an exit hook that triggers a concrete next test.”
+
+Phase 5 — Score & Revise
+“Apply the Rigor Scorecard. Any category < 85 triggers a targeted rewrite. Output only the delta plan and updated error budget.”
+
+Phase 6 — Decide & Release
+“Unblind, apply decision rule verbatim, publish paper skeleton with code/data/kit. List and address alternative explanations.”
+
+Phase 7 — Final Polish
+“Run assumption→implication ledger; ensure every assumption pays by 90%. Produce a 150-word abstract, 10 title options, and a one-page lay summary.”
